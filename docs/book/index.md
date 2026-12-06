@@ -12,16 +12,16 @@ hide:
 From Agent application development to Agent platform architecture. One chapter per lesson, written as each lesson is done; every stage ends in a complete version you can stop at.
 </div>
 <div class="rl-hero__stats">
-<div><strong>3</strong><span>of 170 lessons done</span></div>
+<div><strong>4</strong><span>of 170 lessons done</span></div>
 <div><strong>2%</strong><span>overall progress</span></div>
 <div><strong>48</strong><span>★ key lessons</span></div>
 </div>
 <div class="rl-bar" role="progressbar" aria-valuenow="2" aria-valuemin="0" aria-valuemax="100"><span style="width: 2%"></span></div>
 </div>
 
-!!! tip "You are here: 0.2 Type hints and Pyright strict, compared with Java's type system"
+!!! tip "You are here: 0.3 Function parameters: positional/keyword, default-value trap, `*args/**kwargs`"
 
-    Stage 0 Python and Engineering Foundations · target v0 · [Open this lesson](part-1/stage-0/0-02.md)
+    Stage 0 Python and Engineering Foundations · target v0 · [Open this lesson](part-1/stage-0/0-03.md)
 
 ## Milestones
 
@@ -41,7 +41,7 @@ From Agent application development to Agent platform architecture. One chapter p
 ## Part I · Application Development
 
 <div class="rl-grid">
-<a class="rl-card" href="part-1/stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"><span style="width: 10%"></span></div><span class="rl-card__meta">3 / 29 lessons · ★ 7</span></a>
+<a class="rl-card" href="part-1/stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="100"><span style="width: 14%"></span></div><span class="rl-card__meta">4 / 29 lessons · ★ 7</span></a>
 <a class="rl-card" href="part-1/stage-1/"><span class="rl-card__eyebrow">Stage 1 → v1</span><span class="rl-card__title">Your First Agent</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 25 lessons · ★ 9</span></a>
 <a class="rl-card" href="part-1/stage-2/"><span class="rl-card__eyebrow">Stage 2 → v2</span><span class="rl-card__title">RAG and Evals</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 16 lessons · ★ 3</span></a>
 <a class="rl-card" href="part-1/stage-3/"><span class="rl-card__eyebrow">Stage 3 → v3</span><span class="rl-card__title">MCP</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 10 lessons · ★ 3</span></a>

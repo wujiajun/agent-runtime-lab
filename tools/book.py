@@ -52,6 +52,8 @@ LESSON_RE = re.compile(
     r"^\| (\d+\.\d+[a-z]?) \| ([^|]+?) \| ([^|]+?) \| (L[123]) \|\s*(★?)\s*\|$"
 )
 ACCEPT_RE = re.compile(r"^\*\*(v\d+) acceptance:\*\*\s*(.*)$")
+# A **bold** span outside code; leaves `**kwargs` inside backticks untouched.
+BOLD_RE = re.compile(r"\*\*([^*`]+?)\*\*")
 
 
 @dataclass
@@ -134,7 +136,7 @@ def parse_plan(text: str) -> list[Part]:
             stage.lessons.append(
                 Lesson(
                     id=match[1],
-                    title=match[2].replace("**", "").strip(),
+                    title=BOLD_RE.sub(r"\1", match[2]).strip(),
                     deliverable=match[3].strip(),
                     level=match[4],
                     star=match[5] == "★",
