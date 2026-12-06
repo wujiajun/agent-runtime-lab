@@ -1,0 +1,32 @@
+"""Order operations that report broken business rules as domain errors."""
+
+from collections.abc import Mapping
+
+from agent_runtime_lab.domain.errors import (
+    InvalidOrderStatusError,
+    OrderNotFoundError,
+    RefundNotAllowedError,
+)
+from agent_runtime_lab.domain.order_status import OrderStatus, can_request_refund
+
+
+def parse_status(raw: str) -> OrderStatus:
+    """Turn a stored or received value into an ``OrderStatus``."""
+    try:
+        return OrderStatus(raw)
+    except ValueError as exc:
+        raise InvalidOrderStatusError(raw) from exc
+
+
+def find_status(order_id: str, statuses: Mapping[str, OrderStatus]) -> OrderStatus:
+    """Return the status of ``order_id``; a missing order is a domain error."""
+    try:
+        return statuses[order_id]
+    except KeyError:
+        raise OrderNotFoundError(order_id) from None
+
+
+def ensure_refund_allowed(order_id: str, status: OrderStatus) -> None:
+    """Return quietly if a refund may be requested, otherwise raise."""
+    if not can_request_refund(status):
+        raise RefundNotAllowedError(order_id, status)

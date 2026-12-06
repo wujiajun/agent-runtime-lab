@@ -17,12 +17,19 @@ def test_package_reexports_the_same_object() -> None:
 
 def test_package_declares_its_public_api() -> None:
     assert domain.__all__ == [
+        "DomainError",
+        "InvalidOrderStatusError",
         "Money",
+        "OrderNotFoundError",
         "OrderStatus",
+        "RefundNotAllowedError",
         "can_request_refund",
         "describe_status",
+        "ensure_refund_allowed",
         "find_order_id",
+        "find_status",
         "normalize_order_id",
+        "parse_status",
     ]
 
 
