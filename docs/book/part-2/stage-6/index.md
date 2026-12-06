@@ -15,7 +15,7 @@ Part II Productionization · stop version **v6** · 0 / 12 lessons done
 
 | Status | Lesson | Deliverable | Level |
 |:---:|---|---|:---:|
-| :lucide-circle: | [6.1 Structured logging and correlation IDs](6-01.md) | Log tests | L2 |
+| :lucide-circle: | [6.1 Structured logging and correlation IDs: middleware and `contextvars`](6-01.md) | Log tests | L2 |
 | :lucide-circle: | [6.2 OpenTelemetry 1: traces and spans, local Jaeger](6-02.md) | First trace visible | L1 |
 | :lucide-circle: | [6.3 OpenTelemetry 2: auto-instrumenting FastAPI and httpx](6-03.md) | Cross-service trace | L2 |
 | :lucide-circle: | [6.4 OpenTelemetry 3: spans for LLM and tool calls (GenAI semantic conventions) ★](6-04.md) | Agent trace tree | L2 |

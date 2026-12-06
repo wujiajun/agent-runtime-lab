@@ -1,6 +1,6 @@
 # agent-runtime-lab — Learning Plan
 
-> Version v1.2. Status: **approved 2026-12-05**. Committed with the first commit of lesson 0.0a.
+> Version v1.3. Status: **approved 2026-12-05**. v1.2 was committed with lesson 0.0a; v1.3 (2026-12-05) folds ASGI/uvicorn, middleware with `contextvars`, and the uvicorn process model into lessons 1.17, 6.1 and 8.8 without adding lessons.
 >
 > This document defines *what* is learned, *in which order*, and *when it counts as done*. Progress is not tracked here (see §6).
 
@@ -171,7 +171,7 @@ Columns:
 | 1.14 | Parallel tool calls | Parallel execution tests | L2 | |
 | 1.15 | Prompt design and prompt versioning | Prompt snapshot tests | L2 | |
 | 1.16 | Provider adapter B: proving the abstraction holds | Both adapters pass the same tests | L2 | |
-| 1.17 | FastAPI basics: routes, request/response models, compared with Spring MVC | First endpoint test | L2 | |
+| 1.17 | FastAPI basics: ASGI and uvicorn, routes, request/response models, compared with Spring MVC | First endpoint test | L2 | |
 | 1.18 | `def` vs `async def` endpoints and the thread pool | Blocking comparison experiment | L1 | ★ |
 | 1.19 | Dependency injection and the composition root (`Depends` vs Spring) | Composition root tests | L2 | ★ |
 | 1.20 | Lifespan: long-lived resources (never created at import time) | Lifespan tests | L2 | ★ |
@@ -291,7 +291,7 @@ This stage is the core of the interview story.
 
 | ID | Title | Deliverable | Level | ★ |
 |---|---|---|---|---|
-| 6.1 | Structured logging and correlation IDs | Log tests | L2 | |
+| 6.1 | Structured logging and correlation IDs: middleware and `contextvars` | Log tests | L2 | |
 | 6.2 | OpenTelemetry 1: traces and spans, local Jaeger | First trace visible | L1 | |
 | 6.3 | OpenTelemetry 2: auto-instrumenting FastAPI and httpx | Cross-service trace | L2 | |
 | 6.4 | OpenTelemetry 3: spans for LLM and tool calls (GenAI semantic conventions) | Agent trace tree | L2 | ★ |
@@ -342,7 +342,7 @@ This stage is the core of the interview story.
 | 8.5 | Multi-tenancy: data isolation and quotas | Isolation tests | L2 | |
 | 8.6 | Model routing and fallback | Fallback tests | L2 | |
 | 8.7 | Caching: prompt caching and semantic caching | Hit-rate tests | L2 | |
-| 8.8 | Dockerfile and images | Image runs | L2 | |
+| 8.8 | Dockerfile, images and the uvicorn process model | Image runs | L2 | |
 | 8.9 | CI with GitHub Actions: tests, evals, images | Pipeline green | L2 | |
 | 8.10 | Health checks and readiness probes | Probe tests | L2 | |
 | 8.11 | Kubernetes 1: Deployment, Service, ConfigMap, Secret | Deployed to a local cluster | L2 | |
@@ -538,3 +538,6 @@ Sources checked:
 | Model routing and fallback | 8.6 |
 | Caching | 8.7 |
 | Load testing | 8.13 |
+| ASGI and the uvicorn server | 1.17 |
+| Middleware and request context with `contextvars` | 6.1 |
+| Production process model: uvicorn workers and the GIL | 8.8 |

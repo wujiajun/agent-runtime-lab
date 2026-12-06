@@ -22,7 +22,7 @@ Part III Platform and Architecture · stop version **v8** · 0 / 14 lessons done
 | :lucide-circle: | [8.5 Multi-tenancy: data isolation and quotas](8-05.md) | Isolation tests | L2 |
 | :lucide-circle: | [8.6 Model routing and fallback](8-06.md) | Fallback tests | L2 |
 | :lucide-circle: | [8.7 Caching: prompt caching and semantic caching](8-07.md) | Hit-rate tests | L2 |
-| :lucide-circle: | [8.8 Dockerfile and images](8-08.md) | Image runs | L2 |
+| :lucide-circle: | [8.8 Dockerfile, images and the uvicorn process model](8-08.md) | Image runs | L2 |
 | :lucide-circle: | [8.9 CI with GitHub Actions: tests, evals, images](8-09.md) | Pipeline green | L2 |
 | :lucide-circle: | [8.10 Health checks and readiness probes](8-10.md) | Probe tests | L2 |
 | :lucide-circle: | [8.11 Kubernetes 1: Deployment, Service, ConfigMap, Secret](8-11.md) | Deployed to a local cluster | L2 |

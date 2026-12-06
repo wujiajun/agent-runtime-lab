@@ -31,7 +31,7 @@ Part I Application Development · stop version **v1** · 0 / 25 lessons done
 | :lucide-circle: | [1.14 Parallel tool calls](1-14.md) | Parallel execution tests | L2 |
 | :lucide-circle: | [1.15 Prompt design and prompt versioning](1-15.md) | Prompt snapshot tests | L2 |
 | :lucide-circle: | [1.16 Provider adapter B: proving the abstraction holds](1-16.md) | Both adapters pass the same tests | L2 |
-| :lucide-circle: | [1.17 FastAPI basics: routes, request/response models, compared with Spring MVC](1-17.md) | First endpoint test | L2 |
+| :lucide-circle: | [1.17 FastAPI basics: ASGI and uvicorn, routes, request/response models, compared with Spring MVC](1-17.md) | First endpoint test | L2 |
 | :lucide-circle: | [1.18 `def` vs `async def` endpoints and the thread pool ★](1-18.md) | Blocking comparison experiment | L1 |
 | :lucide-circle: | [1.19 Dependency injection and the composition root (`Depends` vs Spring) ★](1-19.md) | Composition root tests | L2 |
 | :lucide-circle: | [1.20 Lifespan: long-lived resources (never created at import time) ★](1-20.md) | Lifespan tests | L2 |
