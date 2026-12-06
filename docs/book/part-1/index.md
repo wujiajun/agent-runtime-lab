@@ -6,7 +6,7 @@ title: "Part I · Application Development"
 # Part I · Application Development
 
 <div class="rl-grid">
-<a class="rl-card" href="stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="100"><span style="width: 17%"></span></div><span class="rl-card__meta">5 / 29 lessons · ★ 7</span></a>
+<a class="rl-card" href="stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100"><span style="width: 21%"></span></div><span class="rl-card__meta">6 / 29 lessons · ★ 7</span></a>
 <a class="rl-card" href="stage-1/"><span class="rl-card__eyebrow">Stage 1 → v1</span><span class="rl-card__title">Your First Agent</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 25 lessons · ★ 9</span></a>
 <a class="rl-card" href="stage-2/"><span class="rl-card__eyebrow">Stage 2 → v2</span><span class="rl-card__title">RAG and Evals</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 16 lessons · ★ 3</span></a>
 <a class="rl-card" href="stage-3/"><span class="rl-card__eyebrow">Stage 3 → v3</span><span class="rl-card__title">MCP</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 10 lessons · ★ 3</span></a>

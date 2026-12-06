@@ -16,7 +16,7 @@ def test_package_reexports_the_same_object() -> None:
 
 
 def test_package_declares_its_public_api() -> None:
-    assert domain.__all__ == ["find_order_id", "normalize_order_id"]
+    assert domain.__all__ == ["Money", "find_order_id", "normalize_order_id"]
 
 
 def test_module_is_cached_after_first_import() -> None:

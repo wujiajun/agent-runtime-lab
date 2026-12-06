@@ -47,6 +47,9 @@ A demo that works but cannot recover from failures, prevent duplicate side effec
 - Scaffolding levels:
   - **L1, follow-along:** Claude shows full code with a line-by-line explanation; the user types it.
   - **L2, fill-in (default):** Claude gives signatures and tests; the user implements until green. Show the reference implementation only after the user's tests are green.
+    - The user copies the given tests verbatim and types only the implementation. Retyped tests drift from the specification (lesson 0.5).
+    - The tests are the specification: when one is red, change the implementation or raise the question; never loosen or rewrite the test to make it pass.
+    - After the user reports green, Claude diffs the user's test files against the given tests before reviewing the implementation.
   - **L3, independent:** Claude gives requirements and acceptance criteria only.
 - Fixed lesson format, in this order:
   0. **Progress.** The current stage, with every lesson listed as ID, title and status.
