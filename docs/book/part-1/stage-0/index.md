@@ -5,9 +5,9 @@ title: "Stage 0 · Python and Engineering Foundations"
 
 # Stage 0 · Python and Engineering Foundations
 
-Part I Application Development · stop version **v0** · 4 / 29 lessons done
+Part I Application Development · stop version **v0** · 5 / 29 lessons done
 
-<div class="rl-bar" role="progressbar" aria-valuenow="14" aria-valuemin="0" aria-valuemax="100"><span style="width: 14%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="100"><span style="width: 17%"></span></div>
 
 !!! success "v0 acceptance criteria"
 
@@ -19,8 +19,8 @@ Part I Application Development · stop version **v0** · 4 / 29 lessons done
 | :lucide-circle-check: | [0.0b Book skeleton: Zensical, roadmap and lesson outlines](0-00b.md) | `zensical serve` opens the book | L1 |
 | :lucide-circle-check: | [0.1 Modules, packages and imports (src layout)](0-01.md) | Cross-package import test passes | L1 |
 | :lucide-circle-check: | [0.2 Type hints and Pyright strict, compared with Java's type system](0-02.md) | Zero type errors | L1 |
-| :lucide-circle-dot: | [0.3 Function parameters: positional/keyword, default-value trap, `*args/**kwargs`](0-03.md) | Parameter behavior tests | L2 |
-| :lucide-circle: | [0.4 pytest basics: assertions, discovery, red-green-refactor ★](0-04.md) | First TDD cycle | L1 |
+| :lucide-circle-check: | [0.3 Function parameters: positional/keyword, default-value trap, `*args/**kwargs`](0-03.md) | Parameter behavior tests | L2 |
+| :lucide-circle-dot: | [0.4 pytest basics: assertions, discovery, red-green-refactor ★](0-04.md) | First TDD cycle | L1 |
 | :lucide-circle: | [0.5 dataclasses and value objects: frozen, equality, money as Decimal](0-05.md) | `Money` value object tests | L2 |
 | :lucide-circle: | [0.6 Enum/StrEnum and `match`](0-06.md) | Order status enum tests | L2 |
 | :lucide-circle: | [0.7 Exceptions: custom hierarchy, `raise from`, EAFP vs LBYL](0-07.md) | Exception hierarchy tests | L2 |
