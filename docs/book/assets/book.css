@@ -1,0 +1,169 @@
+/* Roadmap components used by pages generated with tools/book.py. */
+
+/*
+ * Defined on the element that carries the color scheme, not on :root.
+ * The theme sets its light/dark variables on <body data-md-color-scheme>;
+ * a custom property is resolved on the element where it is declared, so
+ * declaring these on :root (<html>) would freeze them at light-mode values.
+ */
+[data-md-color-scheme] {
+  --rl-radius: 10px;
+  --rl-border: var(--md-default-fg-color--lightest);
+  --rl-muted: var(--md-default-fg-color--light);
+  --rl-accent: var(--md-primary-fg-color);
+  --rl-done: #2e9d68;
+}
+
+[data-md-color-scheme="slate"] {
+  --rl-border: var(--md-default-fg-color--lighter);
+  --rl-accent: var(--md-typeset-a-color);
+  --rl-done: #4cc38a;
+}
+
+/* Hero ------------------------------------------------------------------ */
+
+.rl-hero {
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  padding: 1.2rem 1.4rem 1.4rem;
+  margin: 0 0 1.6rem;
+  background: linear-gradient(
+    135deg,
+    var(--md-code-bg-color) 0%,
+    var(--md-default-bg-color) 70%
+  );
+}
+
+.rl-hero__text p {
+  margin: 0 0 1rem;
+  color: var(--rl-muted);
+}
+
+.rl-hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.rl-hero__stats strong {
+  display: block;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.rl-hero__stats span {
+  font-size: 0.7rem;
+  color: var(--rl-muted);
+}
+
+/* Progress bar ------------------------------------------------------------ */
+
+.rl-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--md-default-fg-color--lightest);
+  overflow: hidden;
+}
+
+.rl-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--rl-accent);
+}
+
+/* Milestones -------------------------------------------------------------- */
+
+.rl-milestones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.2rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.8rem 0 1.6rem;
+}
+
+.md-typeset a.rl-milestone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  color: var(--rl-muted);
+  font-size: 0.62rem;
+  line-height: 1.3;
+}
+
+.rl-milestone strong {
+  font-size: 0.85rem;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset a.rl-milestone--done {
+  border-color: var(--rl-done);
+}
+
+.rl-milestone--done strong {
+  color: var(--rl-done);
+}
+
+.md-typeset a.rl-milestone--current {
+  border-color: var(--rl-accent);
+  box-shadow: 0 0 0 1px var(--rl-accent) inset;
+}
+
+.rl-milestone--current strong {
+  color: var(--rl-accent);
+}
+
+/* Stage cards ------------------------------------------------------------- */
+
+.rl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.8rem;
+  margin: 0.8rem 0 1.6rem;
+}
+
+.md-typeset a.rl-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  color: var(--md-default-fg-color);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+.md-typeset a.rl-card:hover {
+  border-color: var(--rl-accent);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 8%);
+  transform: translateY(-1px);
+}
+
+.rl-card__eyebrow {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--rl-muted);
+}
+
+.rl-card__title {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.rl-card__meta {
+  font-size: 0.62rem;
+  color: var(--rl-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card-style links carry their own affordance; drop the text underline. */
+.md-typeset a.rl-card,
+.md-typeset a.rl-card *,
+.md-typeset a.rl-milestone,
+.md-typeset a.rl-milestone * {
+  text-decoration: none;
+}

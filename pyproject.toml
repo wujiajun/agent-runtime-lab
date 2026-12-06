@@ -21,6 +21,7 @@ dev = [
     "pyright>=1.1.414",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
+    "zensical>=0.1.5",
 ]
 
 [tool.ruff]
@@ -31,7 +32,7 @@ target-version = "py312"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.pyright]
-include = ["src", "tests"]
+include = ["src", "tests", "tools"]
 pythonVersion = "3.12"
 typeCheckingMode = "strict"
 
