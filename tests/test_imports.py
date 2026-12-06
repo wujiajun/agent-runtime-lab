@@ -7,7 +7,8 @@ from agent_runtime_lab.domain.order_id import normalize_order_id as from_module
 
 
 def test_cross_package_import_works() -> None:
-    assert describe_order("  ord-1001  ") == "Order ORD-1001"
+    line = describe_order("  ord-1001  ", {"ORD-1001": "paid"})
+    assert line == "Order ORD-1001: paid"
 
 
 def test_package_reexports_the_same_object() -> None:
