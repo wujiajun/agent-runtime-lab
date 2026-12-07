@@ -8,6 +8,7 @@ from agent_runtime_lab.domain.errors import (
     RefundNotAllowedError,
 )
 from agent_runtime_lab.domain.order_status import OrderStatus, can_request_refund
+from agent_runtime_lab.domain.ports import OrderLookup
 
 
 def parse_status(raw: str) -> OrderStatus:
@@ -35,3 +36,10 @@ def ensure_refund_allowed(order_id: str, status: OrderStatus) -> None:
 def refundable_order_ids(orders: Iterable[tuple[str, OrderStatus]]) -> list[str]:
     """Return the ids, in input order, of the orders that may request a refund."""
     return [order_id for order_id, status in orders if can_request_refund(status)]
+
+
+def check_refund(order_id: str, orders: OrderLookup) -> OrderStatus:
+    """Return the order's status if a refund may be requested, otherwise raise."""
+    order_status = orders.get_status(order_id=order_id)
+    ensure_refund_allowed(order_id=order_id, status=order_status)
+    return order_status

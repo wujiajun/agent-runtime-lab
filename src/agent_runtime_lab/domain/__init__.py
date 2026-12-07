@@ -14,20 +14,24 @@ from agent_runtime_lab.domain.order_status import (
     describe_status,
 )
 from agent_runtime_lab.domain.orders import (
+    check_refund,
     ensure_refund_allowed,
     find_status,
     parse_status,
     refundable_order_ids,
 )
+from agent_runtime_lab.domain.ports import OrderLookup
 
 __all__ = [
     "DomainError",
     "InvalidOrderStatusError",
     "Money",
+    "OrderLookup",
     "OrderNotFoundError",
     "OrderStatus",
     "RefundNotAllowedError",
     "can_request_refund",
+    "check_refund",
     "describe_status",
     "ensure_refund_allowed",
     "find_order_id",
