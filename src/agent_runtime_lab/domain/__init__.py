@@ -17,6 +17,7 @@ from agent_runtime_lab.domain.orders import (
     ensure_refund_allowed,
     find_status,
     parse_status,
+    refundable_order_ids,
 )
 
 __all__ = [
@@ -33,4 +34,5 @@ __all__ = [
     "find_status",
     "normalize_order_id",
     "parse_status",
+    "refundable_order_ids",
 ]

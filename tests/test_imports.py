@@ -30,6 +30,7 @@ def test_package_declares_its_public_api() -> None:
         "find_status",
         "normalize_order_id",
         "parse_status",
+        "refundable_order_ids",
     ]
 
 

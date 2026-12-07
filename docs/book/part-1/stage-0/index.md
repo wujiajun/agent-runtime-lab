@@ -5,9 +5,9 @@ title: "Stage 0 · Python and Engineering Foundations"
 
 # Stage 0 · Python and Engineering Foundations
 
-Part I Application Development · stop version **v0** · 9 / 29 lessons done
+Part I Application Development · stop version **v0** · 10 / 29 lessons done
 
-<div class="rl-bar" role="progressbar" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100"><span style="width: 31%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="34" aria-valuemin="0" aria-valuemax="100"><span style="width: 34%"></span></div>
 
 !!! success "v0 acceptance criteria"
 
@@ -24,8 +24,8 @@ Part I Application Development · stop version **v0** · 9 / 29 lessons done
 | :lucide-circle-check: | [0.5 dataclasses and value objects: frozen, equality, money as Decimal](0-05.md) | `Money` value object tests | L2 |
 | :lucide-circle-check: | [0.6 Enum/StrEnum and `match`](0-06.md) | Order status enum tests | L2 |
 | :lucide-circle-check: | [0.7 Exceptions: custom hierarchy, `raise from`, EAFP vs LBYL](0-07.md) | Exception hierarchy tests | L2 |
-| :lucide-circle-dot: | [0.8 Context managers: `with` and contextlib](0-08.md) | Timer context tests | L2 |
-| :lucide-circle: | [0.9 Iterators, generators and comprehensions](0-09.md) | Paging generator tests | L2 |
+| :lucide-circle-check: | [0.8 Context managers: `with` and contextlib](0-08.md) | Timer context tests | L2 |
+| :lucide-circle-dot: | [0.9 Iterators, generators and comprehensions](0-09.md) | Paging generator tests | L2 |
 | :lucide-circle: | [0.10 pytest in depth: fixtures (yield), parametrize, monkeypatch](0-10.md) | Earlier tests rewritten with parametrize | L2 |
 | :lucide-circle: | [0.11 Closures and decorators](0-11.md) | Retry decorator prototype | L2 |
 | :lucide-circle: | [0.12 Protocol and ABC: structural vs nominal typing ★](0-12.md) | A port defined as a Protocol, plus a fake | L2 |

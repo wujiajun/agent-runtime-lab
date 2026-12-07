@@ -1,6 +1,6 @@
 """Order operations that report broken business rules as domain errors."""
 
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 
 from agent_runtime_lab.domain.errors import (
     InvalidOrderStatusError,
@@ -30,3 +30,8 @@ def ensure_refund_allowed(order_id: str, status: OrderStatus) -> None:
     """Return quietly if a refund may be requested, otherwise raise."""
     if not can_request_refund(status):
         raise RefundNotAllowedError(order_id, status)
+
+
+def refundable_order_ids(orders: Iterable[tuple[str, OrderStatus]]) -> list[str]:
+    """Return the ids, in input order, of the orders that may request a refund."""
+    return [order_id for order_id, status in orders if can_request_refund(status)]
