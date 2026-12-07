@@ -11,8 +11,6 @@ from agent_runtime_lab.domain import (
     parse_status,
 )
 
-STATUSES = {"ORD-1001": OrderStatus.PAID, "ORD-1002": OrderStatus.IN_TRANSIT}
-
 
 def test_every_domain_error_shares_one_base() -> None:
     assert issubclass(OrderNotFoundError, DomainError)
@@ -35,13 +33,17 @@ def test_unknown_status_keeps_the_value_error_as_its_cause() -> None:
     assert isinstance(exc_info.value.__cause__, ValueError)
 
 
-def test_find_status_returns_the_stored_status() -> None:
-    assert find_status("ORD-1001", STATUSES) is OrderStatus.PAID
+def test_find_status_returns_the_stored_status(
+    statuses: dict[str, OrderStatus],
+) -> None:
+    assert find_status("ORD-1001", statuses) is OrderStatus.PAID
 
 
-def test_missing_order_hides_the_key_error() -> None:
+def test_missing_order_hides_the_key_error(
+    statuses: dict[str, OrderStatus],
+) -> None:
     with pytest.raises(OrderNotFoundError, match="ORD-9999") as exc_info:
-        find_status("ORD-9999", STATUSES)
+        find_status("ORD-9999", statuses)
     assert exc_info.value.order_id == "ORD-9999"
     assert exc_info.value.__cause__ is None
     assert exc_info.value.__suppress_context__
@@ -58,6 +60,8 @@ def test_refund_on_the_way_is_refused_with_details() -> None:
     assert exc_info.value.status is OrderStatus.IN_TRANSIT
 
 
-def test_one_except_clause_catches_every_domain_error() -> None:
+def test_one_except_clause_catches_every_domain_error(
+    statuses: dict[str, OrderStatus],
+) -> None:
     with pytest.raises(DomainError):
-        find_status("ORD-9999", STATUSES)
+        find_status("ORD-9999", statuses)
