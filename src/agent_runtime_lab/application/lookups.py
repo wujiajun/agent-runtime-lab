@@ -1,4 +1,4 @@
-"""Look up many orders at once, with two different answers to a failure."""
+"""Look up orders: many at once, or one within a deadline."""
 
 import asyncio
 from collections.abc import Sequence
@@ -40,3 +40,30 @@ async def fetch_statuses_settled(
             raise result
         settled.append(result)
     return settled
+
+
+class LookupTimeoutError(Exception):
+    """No answer arrived in time. The lookup may still have been served."""
+
+    order_id: str
+    seconds: float
+
+    def __init__(self, order_id: str, seconds: float) -> None:
+        super().__init__(f"No answer for {order_id} within {seconds} s")
+        self.order_id = order_id
+        self.seconds = seconds
+
+
+async def fetch_status_within(
+    order_id: str, orders: AsyncOrderLookup, *, seconds: float
+) -> OrderStatus:
+    """Return the status, or raise ``LookupTimeoutError`` after ``seconds``.
+
+    The late lookup is cancelled. Domain errors and cancellation from outside
+    pass through unchanged.
+    """
+    try:
+        async with asyncio.timeout(seconds):
+            return await orders.get_status(order_id)
+    except TimeoutError as exc:
+        raise LookupTimeoutError(order_id, seconds) from exc
