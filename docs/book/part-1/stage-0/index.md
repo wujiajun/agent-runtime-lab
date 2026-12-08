@@ -5,9 +5,9 @@ title: "Stage 0 · Python and Engineering Foundations"
 
 # Stage 0 · Python and Engineering Foundations
 
-Part I Application Development · stop version **v0** · 15 / 29 lessons done
+Part I Application Development · stop version **v0** · 16 / 29 lessons done
 
-<div class="rl-bar" role="progressbar" aria-valuenow="52" aria-valuemin="0" aria-valuemax="100"><span style="width: 52%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"><span style="width: 55%"></span></div>
 
 !!! success "v0 acceptance criteria"
 
@@ -30,8 +30,8 @@ Part I Application Development · stop version **v0** · 15 / 29 lessons done
 | :lucide-circle-check: | [0.11 Closures and decorators](0-11.md) | Retry decorator prototype | L2 |
 | :lucide-circle-check: | [0.12 Protocol and ABC: structural vs nominal typing ★](0-12.md) | A port defined as a Protocol, plus a fake | L2 |
 | :lucide-circle-check: | [0.13 Pydantic: validation, serialization, and how it splits work with dataclasses](0-13.md) | Request model validation tests | L2 |
-| :lucide-circle-dot: | [0.14 Configuration and secrets: pydantic-settings, `.env`, `.gitignore`, keeping secrets out of Git](0-14.md) | Config loading tests (placeholder values only) | L2 |
-| :lucide-circle: | [0.15 logging: logger hierarchy, formatting, never logging secrets](0-15.md) | Log assertion tests | L2 |
+| :lucide-circle-check: | [0.14 Configuration and secrets: pydantic-settings, `.env`, `.gitignore`, keeping secrets out of Git](0-14.md) | Config loading tests (placeholder values only) | L2 |
+| :lucide-circle-dot: | [0.15 logging: logger hierarchy, formatting, never logging secrets](0-15.md) | Log assertion tests | L2 |
 | :lucide-circle: | [0.16 Concurrency models: GIL, threads, processes, asyncio, compared with Java ★](0-16.md) | No code; a comparison diagram | L1 |
 | :lucide-circle: | [0.17 async 1: coroutines, `await`, the event loop ★](0-17.md) | First coroutine test | L1 |
 | :lucide-circle: | [0.18 async 2: `gather` and TaskGroup](0-18.md) | Concurrent call tests | L2 |

@@ -1,5 +1,6 @@
 """The refund use case: validate a request, look the order up, decide."""
 
+import logging
 from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -11,6 +12,8 @@ from agent_runtime_lab.domain import (
     can_request_refund,
     normalize_order_id,
 )
+
+logger = logging.getLogger(__name__)
 
 
 class RefundRequest(BaseModel):
@@ -53,6 +56,14 @@ def decide_refund(request: RefundRequest, orders: OrderLookup) -> RefundDecision
     """
     status = orders.get_status(order_id=request.order_id)
     refund_allowed = can_request_refund(status=status)
+
+    logger.info(
+        "Refund decided: order_id=%s status=%s allowed=%s",
+        request.order_id,
+        status,
+        refund_allowed,
+    )
+
     return RefundDecision(
         order_id=request.order_id, status=status, refund_allowed=refund_allowed
     )
