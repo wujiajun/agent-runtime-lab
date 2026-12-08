@@ -17,6 +17,7 @@ def test_package_reexports_the_same_object() -> None:
 
 def test_package_declares_its_public_api() -> None:
     assert domain.__all__ == [
+        "AsyncOrderLookup",
         "DomainError",
         "InvalidOrderStatusError",
         "Money",

@@ -20,9 +20,10 @@ from agent_runtime_lab.domain.orders import (
     parse_status,
     refundable_order_ids,
 )
-from agent_runtime_lab.domain.ports import OrderLookup
+from agent_runtime_lab.domain.ports import AsyncOrderLookup, OrderLookup
 
 __all__ = [
+    "AsyncOrderLookup",
     "DomainError",
     "InvalidOrderStatusError",
     "Money",
