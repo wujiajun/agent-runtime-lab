@@ -5,9 +5,9 @@ title: "Stage 0 · Python and Engineering Foundations"
 
 # Stage 0 · Python and Engineering Foundations
 
-Part I Application Development · stop version **v0** · 23 / 29 lessons done
+Part I Application Development · stop version **v0** · 24 / 29 lessons done
 
-<div class="rl-bar" role="progressbar" aria-valuenow="79" aria-valuemin="0" aria-valuemax="100"><span style="width: 79%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="83" aria-valuemin="0" aria-valuemax="100"><span style="width: 83%"></span></div>
 
 !!! success "v0 acceptance criteria"
 
@@ -38,8 +38,8 @@ Part I Application Development · stop version **v0** · 23 / 29 lessons done
 | :lucide-circle-check: | [0.19 async 3: timeouts and cancellation (`CancelledError`) ★](0-19.md) | Timeout and cancellation tests | L2 |
 | :lucide-circle-check: | [0.20 async 4: blocking the event loop, and `to_thread`](0-20.md) | Reproduce blocking, then fix it | L2 |
 | :lucide-circle-check: | [0.21 Testing async code](0-21.md) | Async fixture tests | L2 |
-| :lucide-circle-dot: | [0.22 httpx: sync/async clients, connection pools, timeouts](0-22.md) | HTTP tests with a mock transport | L2 |
-| :lucide-circle: | [0.23 LLM fundamentals: tokens, context window, sampling, model choice and cost ★](0-23.md) | No code; estimate the cost of one call | L1 |
+| :lucide-circle-check: | [0.22 httpx: sync/async clients, connection pools, timeouts](0-22.md) | HTTP tests with a mock transport | L2 |
+| :lucide-circle-dot: | [0.23 LLM fundamentals: tokens, context window, sampling, model choice and cost ★](0-23.md) | No code; estimate the cost of one call | L1 |
 | :lucide-circle: | [0.24 First LLM call (official SDK)](0-24.md) | One real call (manual) | L2 |
 | :lucide-circle: | [0.25 Structured output: constrain output with a Pydantic schema, handle validation failures ★](0-25.md) | Structured parsing tests | L2 |
 | :lucide-circle: | [0.26 LLM error taxonomy and retries: rate limits, timeouts, exponential backoff with jitter](0-26.md) | Retry policy tests | L2 |
