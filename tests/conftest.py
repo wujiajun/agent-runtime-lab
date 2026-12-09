@@ -1,10 +1,14 @@
 """Fixtures shared by every test module in this directory."""
 
-from collections.abc import Iterator
+from collections.abc import AsyncGenerator, Iterator
 
 import pytest
+import pytest_asyncio
+from loop_probe import Heartbeat, heartbeat_running
 
 from agent_runtime_lab.domain import OrderStatus
+
+TICK = 0.01
 
 
 @pytest.fixture
@@ -17,3 +21,10 @@ def statuses() -> Iterator[dict[str, OrderStatus]]:
     snapshot = dict(data)
     yield data
     assert data == snapshot, "the code under test changed its input"
+
+
+@pytest_asyncio.fixture
+async def heartbeat() -> AsyncGenerator[Heartbeat]:
+    """A heartbeat that runs for the whole test, on the test's event loop."""
+    async with heartbeat_running(TICK) as beat:
+        yield beat

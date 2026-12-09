@@ -5,9 +5,9 @@ title: "Stage 0 · Python and Engineering Foundations"
 
 # Stage 0 · Python and Engineering Foundations
 
-Part I Application Development · stop version **v0** · 21 / 29 lessons done
+Part I Application Development · stop version **v0** · 22 / 29 lessons done
 
-<div class="rl-bar" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span style="width: 72%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><span style="width: 76%"></span></div>
 
 !!! success "v0 acceptance criteria"
 
@@ -36,8 +36,8 @@ Part I Application Development · stop version **v0** · 21 / 29 lessons done
 | :lucide-circle-check: | [0.17 async 1: coroutines, `await`, the event loop ★](0-17.md) | First coroutine test | L1 |
 | :lucide-circle-check: | [0.18 async 2: `gather` and TaskGroup](0-18.md) | Concurrent call tests | L2 |
 | :lucide-circle-check: | [0.19 async 3: timeouts and cancellation (`CancelledError`) ★](0-19.md) | Timeout and cancellation tests | L2 |
-| :lucide-circle-dot: | [0.20 async 4: blocking the event loop, and `to_thread`](0-20.md) | Reproduce blocking, then fix it | L2 |
-| :lucide-circle: | [0.21 Testing async code](0-21.md) | Async fixture tests | L2 |
+| :lucide-circle-check: | [0.20 async 4: blocking the event loop, and `to_thread`](0-20.md) | Reproduce blocking, then fix it | L2 |
+| :lucide-circle-dot: | [0.21 Testing async code](0-21.md) | Async fixture tests | L2 |
 | :lucide-circle: | [0.22 httpx: sync/async clients, connection pools, timeouts](0-22.md) | HTTP tests with a mock transport | L2 |
 | :lucide-circle: | [0.23 LLM fundamentals: tokens, context window, sampling, model choice and cost ★](0-23.md) | No code; estimate the cost of one call | L1 |
 | :lucide-circle: | [0.24 First LLM call (official SDK)](0-24.md) | One real call (manual) | L2 |
