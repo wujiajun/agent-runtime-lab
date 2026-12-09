@@ -23,6 +23,7 @@ def required(monkeypatch: pytest.MonkeyPatch) -> None:
     """Set the settings that have no default."""
     monkeypatch.setenv("ARL_ORDER_SERVICE_URL", "http://orders.test")
     monkeypatch.setenv("ARL_LLM_API_KEY", "test-key-123")
+    monkeypatch.setenv("ARL_LLM_MODEL", "claude-test-model")
 
 
 @pytest.mark.usefixtures("required")
@@ -31,6 +32,7 @@ def test_settings_come_from_the_environment_with_defaults() -> None:
     assert settings.order_service_url == "http://orders.test"
     assert settings.environment == "dev"
     assert settings.order_service_timeout_seconds == 5.0
+    assert settings.llm_model == "claude-test-model"
 
 
 @pytest.mark.usefixtures("required")
@@ -58,6 +60,7 @@ def test_an_invalid_value_stops_start_up(
 
 def test_a_missing_secret_stops_start_up(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ARL_ORDER_SERVICE_URL", "http://orders.test")
+    monkeypatch.setenv("ARL_LLM_MODEL", "claude-test-model")
     with pytest.raises(ValidationError) as exc_info:
         load_settings(env_file=None)
     errors = exc_info.value.errors()
@@ -82,6 +85,7 @@ def test_values_are_read_from_an_env_file(
     env_file.write_text(
         "ARL_ORDER_SERVICE_URL=http://from-file.test\n"
         "ARL_LLM_API_KEY=file-key\n"
+        "ARL_LLM_MODEL=claude-test-model\n"
         "ARL_ENVIRONMENT=test\n"
     )
     monkeypatch.setenv("ARL_ENVIRONMENT", "prod")

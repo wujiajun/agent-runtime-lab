@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     order_service_url: str = Field(min_length=1)
     order_service_timeout_seconds: float = Field(gt=0, default=5.0)
     llm_api_key: SecretStr = Field(min_length=1)
+    llm_model: str = Field(min_length=1)
 
 
 def load_settings(env_file: Path | None = DEFAULT_ENV_FILE) -> Settings:
