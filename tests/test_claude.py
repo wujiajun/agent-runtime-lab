@@ -1,13 +1,19 @@
 import json
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Literal
 
 import anthropic
 import httpx2
 import pytest
-from pydantic import SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 
-from agent_runtime_lab.adapters.claude import LLMReply, ask, make_claude_client
+from agent_runtime_lab.adapters.claude import (
+    LLMReply,
+    StructuredOutputError,
+    ask,
+    ask_structured,
+    make_claude_client,
+)
 
 KEY = SecretStr("test-key-123")
 MODEL = "claude-test-model"
@@ -150,3 +156,111 @@ def test_timeout_and_retries_are_set_explicitly() -> None:
     client = make_claude_client(KEY, timeout_seconds=7.5, max_retries=1)
     assert client.timeout == 7.5
     assert client.max_retries == 1
+
+
+class Verdict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: Literal["ok", "not_ok"]
+    note: str = Field(max_length=20)
+
+
+VERDICT_JSON = '{"label": "ok", "note": "fine"}'
+
+
+@pytest.mark.asyncio
+async def test_the_request_asks_for_json_matching_the_schema() -> None:
+    sent: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        sent.append(request)
+        text_block = {"type": "text", "text": VERDICT_JSON}
+        return httpx2.Response(200, json=message_json([text_block]))
+
+    await ask_structured(
+        client_with(handler),
+        "Is it ok?",
+        schema=Verdict,
+        model=MODEL,
+        system="s",
+        max_tokens=64,
+    )
+
+    [request] = sent
+    body = json.loads(request.content)
+    assert body["output_config"] == {
+        "format": {
+            "type": "json_schema",
+            "schema": anthropic.transform_schema(Verdict),
+        }
+    }
+    assert body["messages"] == [{"role": "user", "content": "Is it ok?"}]
+
+
+@pytest.mark.asyncio
+async def test_a_valid_answer_comes_back_as_the_schema_type() -> None:
+    body = message_json([{"type": "text", "text": VERDICT_JSON}])
+    verdict = await ask_structured(
+        client_with(reply_with(body)),
+        "Is it ok?",
+        schema=Verdict,
+        model=MODEL,
+        system="s",
+        max_tokens=64,
+    )
+    assert verdict == Verdict(label="ok", note="fine")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("stop_reason", "content"),
+    [
+        ("max_tokens", [{"type": "text", "text": '{"label": "o'}]),
+        ("refusal", []),
+    ],
+    ids=["cut-off", "refusal"],
+)
+async def test_an_unfinished_answer_is_not_parsed(
+    stop_reason: str, content: list[dict[str, Any]]
+) -> None:
+    body = message_json(content, stop_reason=stop_reason)
+    with pytest.raises(StructuredOutputError) as exc_info:
+        await ask_structured(
+            client_with(reply_with(body)),
+            "Is it ok?",
+            schema=Verdict,
+            model=MODEL,
+            system="s",
+            max_tokens=64,
+        )
+    assert exc_info.value.stop_reason == stop_reason
+    assert exc_info.value.__cause__ is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "text",
+    [
+        '{"label": "ok", "note": "far longer than twenty characters"}',
+        '{"label": "maybe", "note": "fine"}',
+        "Sure! Here is the JSON you asked for.",
+    ],
+    ids=["too-long", "not-in-enum", "not-json"],
+)
+async def test_a_finished_answer_that_breaks_the_schema_is_an_error(
+    text: str,
+) -> None:
+    body = message_json([{"type": "text", "text": text}])
+    with pytest.raises(StructuredOutputError) as exc_info:
+        await ask_structured(
+            client_with(reply_with(body)),
+            "Is it ok?",
+            schema=Verdict,
+            model=MODEL,
+            system="s",
+            max_tokens=64,
+        )
+    error = exc_info.value
+    assert error.stop_reason == "end_turn"
+    assert error.raw_text == text
+    assert isinstance(error.__cause__, ValidationError)
