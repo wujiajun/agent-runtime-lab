@@ -1,13 +1,19 @@
 """A first, direct call to Claude through the official Anthropic SDK."""
 
 from dataclasses import dataclass
+from enum import StrEnum
 from typing import Final
 
 import anthropic
 import httpx2
 from pydantic import BaseModel, SecretStr, ValidationError
 
+from agent_runtime_lab.backoff import full_jitter
+
 CLAUDE_API_URL: Final = "https://api.anthropic.com"
+RETRY_BASE_SECONDS: Final = 0.5
+RETRY_CAP_SECONDS: Final = 8.0
+MAX_RETRY_AFTER_SECONDS: Final = 30.0
 
 
 class StructuredOutputError(Exception):
@@ -114,3 +120,75 @@ async def ask_structured[T: BaseModel](
 
 def _text_of(message: anthropic.types.Message) -> str:
     return "".join(block.text for block in message.content if block.type == "text")
+
+
+class LLMFailure(StrEnum):
+    """Why an LLM call failed, in the terms a retry decision needs."""
+
+    TRANSIENT = "transient"  # rate limit, overload, server error, network, timeout
+    BAD_REQUEST = "bad_request"  # our request is wrong; the same request fails again
+    NOT_ALLOWED = "not_allowed"  # key, permission, billing, spend cap: a person acts
+    BAD_OUTPUT = "bad_output"  # a finished answer that breaks the schema
+    INCOMPLETE = "incomplete"  # cut off before the end
+    REFUSED = "refused"  # declined by the safety classifier
+
+
+def classify(error: Exception) -> LLMFailure | None:
+    """The failure kind of ``error``, or None when it is not an LLM failure."""
+    match error:
+        case (
+            anthropic.EnforcedSpendLimitReachedError()
+            | anthropic.ContractSpendLimitReachedError()
+            | anthropic.AuthenticationError()
+            | anthropic.PermissionDeniedError()
+            | anthropic.PaymentRequiredError()
+        ):
+            return LLMFailure.NOT_ALLOWED
+        case (
+            anthropic.RateLimitError()
+            | anthropic.InternalServerError()
+            | anthropic.APIConnectionError()
+        ):
+            return LLMFailure.TRANSIENT
+        case StructuredOutputError(stop_reason="end_turn"):
+            return LLMFailure.BAD_OUTPUT
+        case StructuredOutputError(stop_reason="refusal"):
+            return LLMFailure.REFUSED
+        case StructuredOutputError():
+            return LLMFailure.INCOMPLETE
+        case anthropic.APIStatusError():
+            return LLMFailure.BAD_REQUEST
+        case _:
+            return None
+
+
+def retry_after_seconds(error: Exception) -> float | None:
+    """The server's ``retry-after`` header in seconds, if the error carries one."""
+    if not isinstance(error, anthropic.APIStatusError):
+        return None
+    raw = error.response.headers.get("retry-after")
+    if raw is None:
+        return None
+    try:
+        return float(raw)
+    except ValueError:
+        return None
+
+
+def retry_delay(error: Exception, attempt: int) -> float | None:
+    """The retry policy for Claude calls: seconds to wait, or None to give up."""
+    match classify(error):
+        case LLMFailure.TRANSIENT:
+            delay = retry_after_seconds(error)
+            if delay is None:
+                return full_jitter(
+                    attempt, base=RETRY_BASE_SECONDS, cap=RETRY_CAP_SECONDS
+                )
+            elif delay <= MAX_RETRY_AFTER_SECONDS:
+                return delay
+            else:
+                return None
+        case LLMFailure.BAD_OUTPUT:
+            return 0.0
+        case _:
+            return None

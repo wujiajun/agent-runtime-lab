@@ -8,11 +8,14 @@ import pytest
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, ValidationError
 
 from agent_runtime_lab.adapters.claude import (
+    LLMFailure,
     LLMReply,
     StructuredOutputError,
     ask,
     ask_structured,
+    classify,
     make_claude_client,
+    retry_delay,
 )
 
 KEY = SecretStr("test-key-123")
@@ -264,3 +267,154 @@ async def test_a_finished_answer_that_breaks_the_schema_is_an_error(
     assert error.stop_reason == "end_turn"
     assert error.raw_text == text
     assert isinstance(error.__cause__, ValidationError)
+
+
+def api_error(status: int, error_type: str, **details: str) -> Handler:
+    """A handler that answers with an API error body, as the API documents it."""
+    error: dict[str, Any] = {"type": error_type, "message": "test error"}
+    if details:
+        error["details"] = details
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(status, json={"type": "error", "error": error})
+
+    return handler
+
+
+def connection_refused(request: httpx2.Request) -> httpx2.Response:
+    raise httpx2.ConnectError("connection refused", request=request)
+
+
+def read_timed_out(request: httpx2.Request) -> httpx2.Response:
+    raise httpx2.ReadTimeout("read timed out", request=request)
+
+
+async def error_from(handler: Handler) -> Exception:
+    """The exception the real SDK raises for ``handler``'s answer, with no retries."""
+    try:
+        await ask(client_with(handler), "Hi", model=MODEL, system="s", max_tokens=16)
+    except Exception as error:
+        return error
+    raise AssertionError("the call did not fail")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("handler", "expected"),
+    [
+        (api_error(429, "rate_limit_error"), LLMFailure.TRANSIENT),
+        (api_error(529, "overloaded_error"), LLMFailure.TRANSIENT),
+        (api_error(500, "api_error"), LLMFailure.TRANSIENT),
+        (api_error(504, "timeout_error"), LLMFailure.TRANSIENT),
+        (connection_refused, LLMFailure.TRANSIENT),
+        (read_timed_out, LLMFailure.TRANSIENT),
+        (api_error(400, "invalid_request_error"), LLMFailure.BAD_REQUEST),
+        (api_error(404, "not_found_error"), LLMFailure.BAD_REQUEST),
+        (api_error(413, "request_too_large"), LLMFailure.BAD_REQUEST),
+        (api_error(401, "authentication_error"), LLMFailure.NOT_ALLOWED),
+        (api_error(402, "billing_error"), LLMFailure.NOT_ALLOWED),
+        (api_error(403, "permission_error"), LLMFailure.NOT_ALLOWED),
+        (
+            api_error(
+                429, "rate_limit_error", error_code="enforced_spend_limit_reached"
+            ),
+            LLMFailure.NOT_ALLOWED,
+        ),
+    ],
+    ids=[
+        "429",
+        "529",
+        "500",
+        "504",
+        "connection",
+        "timeout",
+        "400",
+        "404",
+        "413",
+        "401",
+        "402",
+        "403",
+        "429-spend-cap",
+    ],
+)
+async def test_api_errors_fall_into_one_failure_kind(
+    handler: Handler, expected: LLMFailure
+) -> None:
+    assert classify(await error_from(handler)) is expected
+
+
+@pytest.mark.parametrize(
+    ("stop_reason", "expected"),
+    [
+        ("end_turn", LLMFailure.BAD_OUTPUT),
+        ("max_tokens", LLMFailure.INCOMPLETE),
+        ("refusal", LLMFailure.REFUSED),
+    ],
+)
+def test_structured_output_errors_fall_into_one_failure_kind(
+    stop_reason: str, expected: LLMFailure
+) -> None:
+    error = StructuredOutputError("test", stop_reason=stop_reason, raw_text="")
+    assert classify(error) is expected
+
+
+def test_other_errors_are_not_llm_failures() -> None:
+    assert classify(ValueError("not from the LLM")) is None
+
+
+@pytest.mark.asyncio
+async def test_a_transient_failure_waits_with_jitter_within_the_ceiling() -> None:
+    error = await error_from(api_error(529, "overloaded_error"))
+    for attempt, ceiling in [(0, 0.5), (1, 1.0), (2, 2.0), (6, 8.0)]:
+        delay = retry_delay(error, attempt)
+        assert delay is not None
+        assert 0.0 <= delay <= ceiling
+
+
+@pytest.mark.asyncio
+async def test_retry_after_from_the_server_wins() -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        error = {"type": "rate_limit_error", "message": "slow down"}
+        return httpx2.Response(
+            429, headers={"retry-after": "3"}, json={"type": "error", "error": error}
+        )
+
+    assert retry_delay(await error_from(handler), 0) == 3.0
+
+
+@pytest.mark.asyncio
+async def test_a_retry_after_too_long_to_wait_for_is_not_retried() -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        error = {"type": "rate_limit_error", "message": "slow down"}
+        return httpx2.Response(
+            429, headers={"retry-after": "120"}, json={"type": "error", "error": error}
+        )
+
+    assert retry_delay(await error_from(handler), 0) is None
+
+
+def test_bad_output_is_retried_at_once() -> None:
+    error = StructuredOutputError("test", stop_reason="end_turn", raw_text="{")
+    assert retry_delay(error, 0) == 0.0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "handler",
+    [
+        api_error(400, "invalid_request_error"),
+        api_error(401, "authentication_error"),
+        api_error(429, "rate_limit_error", error_code="enforced_spend_limit_reached"),
+    ],
+    ids=["400", "401", "429-spend-cap"],
+)
+async def test_errors_that_a_retry_cannot_fix_are_not_retried(
+    handler: Handler,
+) -> None:
+    assert retry_delay(await error_from(handler), 0) is None
+
+
+@pytest.mark.parametrize("stop_reason", ["max_tokens", "refusal"])
+def test_unfinished_answers_are_not_retried(stop_reason: str) -> None:
+    error = StructuredOutputError("test", stop_reason=stop_reason, raw_text="")
+    assert retry_delay(error, 0) is None
