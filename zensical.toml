@@ -1,0 +1,260 @@
+[project]
+site_name = "agent-runtime-lab"
+site_description = "From Agent applications to an Agent platform: a book written while learning"
+docs_dir = "docs/book"
+extra_css = ["assets/book.css"]
+
+# BEGIN GENERATED NAV (tools/book.py sync)
+nav = [
+  { "Roadmap" = "index.md" },
+  { "Part I · Application Development" = [
+    "part-1/index.md",
+    { "Stage 0 · Python and Engineering Foundations" = [
+      "part-1/stage-0/index.md",
+      { "0.0a Toolchain skeleton: uv, ruff, Pyright, pytest" = "part-1/stage-0/0-00a.md" },
+      { "0.0b Book skeleton: Zensical, roadmap and lesson outlines" = "part-1/stage-0/0-00b.md" },
+      { "0.1 Modules, packages and imports (src layout)" = "part-1/stage-0/0-01.md" },
+      { "0.2 Type hints and Pyright strict, compared with Java's type system" = "part-1/stage-0/0-02.md" },
+      { "0.3 Function parameters: positional/keyword, default-value trap, `*args/**kwargs`" = "part-1/stage-0/0-03.md" },
+      { "0.4 pytest basics: assertions, discovery, red-green-refactor ★" = "part-1/stage-0/0-04.md" },
+      { "0.5 dataclasses and value objects: frozen, equality, money as Decimal" = "part-1/stage-0/0-05.md" },
+      { "0.6 Enum/StrEnum and `match`" = "part-1/stage-0/0-06.md" },
+      { "0.7 Exceptions: custom hierarchy, `raise from`, EAFP vs LBYL" = "part-1/stage-0/0-07.md" },
+      { "0.8 Context managers: `with` and contextlib" = "part-1/stage-0/0-08.md" },
+      { "0.9 Iterators, generators and comprehensions" = "part-1/stage-0/0-09.md" },
+      { "0.10 pytest in depth: fixtures (yield), parametrize, monkeypatch" = "part-1/stage-0/0-10.md" },
+      { "0.11 Closures and decorators" = "part-1/stage-0/0-11.md" },
+      { "0.12 Protocol and ABC: structural vs nominal typing ★" = "part-1/stage-0/0-12.md" },
+      { "0.13 Pydantic: validation, serialization, and how it splits work with dataclasses" = "part-1/stage-0/0-13.md" },
+      { "0.14 Configuration and secrets: pydantic-settings, `.env`, `.gitignore`, keeping secrets out of Git" = "part-1/stage-0/0-14.md" },
+      { "0.15 logging: logger hierarchy, formatting, never logging secrets" = "part-1/stage-0/0-15.md" },
+      { "0.16 Concurrency models: GIL, threads, processes, asyncio, compared with Java ★" = "part-1/stage-0/0-16.md" },
+      { "0.17 async 1: coroutines, `await`, the event loop ★" = "part-1/stage-0/0-17.md" },
+      { "0.18 async 2: `gather` and TaskGroup" = "part-1/stage-0/0-18.md" },
+      { "0.19 async 3: timeouts and cancellation (`CancelledError`) ★" = "part-1/stage-0/0-19.md" },
+      { "0.20 async 4: blocking the event loop, and `to_thread`" = "part-1/stage-0/0-20.md" },
+      { "0.21 Testing async code" = "part-1/stage-0/0-21.md" },
+      { "0.22 httpx: sync/async clients, connection pools, timeouts" = "part-1/stage-0/0-22.md" },
+      { "0.23 LLM fundamentals: tokens, context window, sampling, model choice and cost ★" = "part-1/stage-0/0-23.md" },
+      { "0.24 First LLM call (official SDK)" = "part-1/stage-0/0-24.md" },
+      { "0.25 Structured output: constrain output with a Pydantic schema, handle validation failures ★" = "part-1/stage-0/0-25.md" },
+      { "0.26 LLM error taxonomy and retries: rate limits, timeouts, exponential backoff with jitter" = "part-1/stage-0/0-26.md" },
+      { "0.27 v0 wrap-up: command-line tool" = "part-1/stage-0/0-27.md" },
+    ] },
+    { "Stage 1 · Your First Agent" = [
+      "part-1/stage-1/index.md",
+      { "1.1 Scenario and domain modeling: orders, shipments, return policy ★" = "part-1/stage-1/1-01.md" },
+      { "1.2 Input validation vs domain invariants: which layer owns what" = "part-1/stage-1/1-02.md" },
+      { "1.3 External service port: `LogisticsGateway`" = "part-1/stage-1/1-03.md" },
+      { "1.4 httpx adapter: timeouts, retries, mapping external errors to application exceptions ★" = "part-1/stage-1/1-04.md" },
+      { "1.5 `LLMGateway` port: provider-neutral message and response models ★" = "part-1/stage-1/1-05.md" },
+      { "1.6 Fake LLM and recording/replaying LLM calls" = "part-1/stage-1/1-06.md" },
+      { "1.7 Provider adapter A" = "part-1/stage-1/1-07.md" },
+      { "1.8 How tool calling works: request → tool_use → tool_result round trip ★" = "part-1/stage-1/1-08.md" },
+      { "1.9 Tool definitions: JSON Schema generated from Pydantic" = "part-1/stage-1/1-09.md" },
+      { "1.10 ToolRegistry: registration, lookup, argument validation" = "part-1/stage-1/1-10.md" },
+      { "1.11 The Agent loop: call → observe → stop ★" = "part-1/stage-1/1-11.md" },
+      { "1.12 Stop conditions: max steps, token and cost budgets" = "part-1/stage-1/1-12.md" },
+      { "1.13 Tool errors: return them to the model, or abort" = "part-1/stage-1/1-13.md" },
+      { "1.14 Parallel tool calls" = "part-1/stage-1/1-14.md" },
+      { "1.15 Prompt design and prompt versioning" = "part-1/stage-1/1-15.md" },
+      { "1.16 Provider adapter B: proving the abstraction holds" = "part-1/stage-1/1-16.md" },
+      { "1.17 FastAPI basics: ASGI and uvicorn, routes, request/response models, compared with Spring MVC" = "part-1/stage-1/1-17.md" },
+      { "1.18 `def` vs `async def` endpoints and the thread pool ★" = "part-1/stage-1/1-18.md" },
+      { "1.19 Dependency injection and the composition root (`Depends` vs Spring) ★" = "part-1/stage-1/1-19.md" },
+      { "1.20 Lifespan: long-lived resources (never created at import time) ★" = "part-1/stage-1/1-20.md" },
+      { "1.21 Error contract: exception base classes and fallback mapping; LLM errors as 429/503; no leaking internals ★" = "part-1/stage-1/1-21.md" },
+      { "1.22 API tests: TestClient and dependency_overrides" = "part-1/stage-1/1-22.md" },
+      { "1.23 Streaming output: SSE, and assembling streamed tool calls" = "part-1/stage-1/1-23.md" },
+      { "1.24 Conversation history and the context window: truncation and summarization" = "part-1/stage-1/1-24.md" },
+      { "1.25 v1 wrap-up: read-only customer-service Agent API" = "part-1/stage-1/1-25.md" },
+    ] },
+    { "Stage 2 · RAG and Evals" = [
+      "part-1/stage-2/index.md",
+      { "2.1 Why RAG: context injection vs fine-tuning vs long context" = "part-1/stage-2/2-01.md" },
+      { "2.2 Document loading and chunking strategies" = "part-1/stage-2/2-02.md" },
+      { "2.3 Embeddings: how they work and how to call them" = "part-1/stage-2/2-03.md" },
+      { "2.4 Similarity search: a hand-written in-memory version" = "part-1/stage-2/2-04.md" },
+      { "2.5 `VectorStore` port" = "part-1/stage-2/2-05.md" },
+      { "2.6 Retrieval as a tool vs up-front retrieval" = "part-1/stage-2/2-06.md" },
+      { "2.7 Hybrid search and reranking" = "part-1/stage-2/2-07.md" },
+      { "2.8 Citations and traceability" = "part-1/stage-2/2-08.md" },
+      { "2.9 Injection risk in retrieved content (intro to indirect prompt injection) ★" = "part-1/stage-2/2-09.md" },
+      { "2.10 Why evals, and designing an eval set ★" = "part-1/stage-2/2-10.md" },
+      { "2.11 Eval harness: deterministic assertions (tool choice, arguments) ★" = "part-1/stage-2/2-11.md" },
+      { "2.12 LLM-as-judge and its biases" = "part-1/stage-2/2-12.md" },
+      { "2.13 RAG metrics: recall and faithfulness" = "part-1/stage-2/2-13.md" },
+      { "2.14 Evals in CI: thresholds, cost regression, record/replay" = "part-1/stage-2/2-14.md" },
+      { "2.15 Online feedback and production evals: user feedback, sampled re-evaluation" = "part-1/stage-2/2-15.md" },
+      { "2.16 v2 wrap-up" = "part-1/stage-2/2-16.md" },
+    ] },
+    { "Stage 3 · MCP" = [
+      "part-1/stage-3/index.md",
+      { "3.1 MCP concepts: host, client, server; tools, resources, prompts ★" = "part-1/stage-3/3-01.md" },
+      { "3.2 Transports: stdio and Streamable HTTP" = "part-1/stage-3/3-02.md" },
+      { "3.3 Connecting to an existing MCP server as a client" = "part-1/stage-3/3-03.md" },
+      { "3.4 Feeding dynamically discovered tools into the ToolRegistry" = "part-1/stage-3/3-04.md" },
+      { "3.5 Exposing the order tools as an MCP server ★" = "part-1/stage-3/3-05.md" },
+      { "3.6 The resources and prompts primitives" = "part-1/stage-3/3-06.md" },
+      { "3.7 MCP security: schemas, tool descriptions and hints cannot be trusted ★" = "part-1/stage-3/3-07.md" },
+      { "3.8 Authentication for remote MCP (OAuth)" = "part-1/stage-3/3-08.md" },
+      { "3.9 Testing MCP: contract tests and a fake server" = "part-1/stage-3/3-09.md" },
+      { "3.10 v3 wrap-up" = "part-1/stage-3/3-10.md" },
+    ] },
+  ] },
+  { "Part II · Productionization" = [
+    "part-2/index.md",
+    { "Stage 4 · Durable Runs and Human Approval" = [
+      "part-2/stage-4/index.md",
+      { "4.1 Local MySQL 8.4 LTS with Docker Compose" = "part-2/stage-4/4-01.md" },
+      { "4.2 SQLAlchemy 2.0: engine, connection, session, compared with JPA ★" = "part-2/stage-4/4-02.md" },
+      { "4.3 ORM mapping: separate domain and ORM models, mappers" = "part-2/stage-4/4-03.md" },
+      { "4.4 Alembic migrations" = "part-2/stage-4/4-04.md" },
+      { "4.5 Database constraints and ID strategy (auto-increment, UUID, business numbers)" = "part-2/stage-4/4-05.md" },
+      { "4.6 Repository port and implementation; constraint violations mapped to domain exceptions" = "part-2/stage-4/4-06.md" },
+      { "4.7 Paging, filtering and sorting" = "part-2/stage-4/4-07.md" },
+      { "4.8 Unit of Work and transaction boundaries (no re-entry) ★" = "part-2/stage-4/4-08.md" },
+      { "4.9 Test database: testcontainers (MySQL) and isolation strategy" = "part-2/stage-4/4-09.md" },
+      { "4.10 Contract tests: fake and real implementation share one test suite ★" = "part-2/stage-4/4-10.md" },
+      { "4.11 Sync or async MySQL driver (PyMySQL / asyncmy): trade-offs and choice" = "part-2/stage-4/4-11.md" },
+      { "4.12 Vector store choice and a persistent adapter (Qdrant; compared with the state of MySQL's VECTOR type)" = "part-2/stage-4/4-12.md" },
+      { "4.13 Agent run model and state machine ★" = "part-2/stage-4/4-13.md" },
+      { "4.14 Checkpoint: serializing Agent state" = "part-2/stage-4/4-14.md" },
+      { "4.15 Checkpoint schema versioning and migration" = "part-2/stage-4/4-15.md" },
+      { "4.16 Resume: continuing a run from a checkpoint ★" = "part-2/stage-4/4-16.md" },
+      { "4.17 Long-term memory: per-user memory across sessions" = "part-2/stage-4/4-17.md" },
+      { "4.18 Human approval 1: interrupting and waiting for approval ★" = "part-2/stage-4/4-18.md" },
+      { "4.19 Human approval 2: approval API, conflicting decisions, approval records" = "part-2/stage-4/4-19.md" },
+      { "4.20 Refund tool: executes only after approval (not yet reliable)" = "part-2/stage-4/4-20.md" },
+      { "4.21 v4 wrap-up" = "part-2/stage-4/4-21.md" },
+    ] },
+    { "Stage 5 · Side-Effect Reliability" = [
+      "part-2/stage-5/index.md",
+      { "5.1 Failure model: a timeout is not a failure; at-most-once, at-least-once, effectively-once ★" = "part-2/stage-5/5-01.md" },
+      { "5.2 Checkpoints vs idempotency" = "part-2/stage-5/5-02.md" },
+      { "5.3 Tool-call identity: stable execution keys and intent fingerprints ★" = "part-2/stage-5/5-03.md" },
+      { "5.4 Execution ledger: table design and store" = "part-2/stage-5/5-04.md" },
+      { "5.5 Validate arguments before the claim" = "part-2/stage-5/5-05.md" },
+      { "5.6 Claim → execute → record → replay ★" = "part-2/stage-5/5-06.md" },
+      { "5.7 Execution state machine: STARTED/SUCCEEDED/FAILED/UNKNOWN; exceptions must not leave STARTED ★" = "part-2/stage-5/5-07.md" },
+      { "5.8 Passing idempotency keys downstream (gateways must not drop them) ★" = "part-2/stage-5/5-08.md" },
+      { "5.9 Reconciliation: query the downstream truth to resolve UNKNOWN ★" = "part-2/stage-5/5-09.md" },
+      { "5.10 Classifying retryable errors, and retry policy" = "part-2/stage-5/5-10.md" },
+      { "5.11 Compensation: when a refund cannot be undone (intro to sagas, human intervention)" = "part-2/stage-5/5-11.md" },
+      { "5.12 Optimistic locking: version column and lost updates ★" = "part-2/stage-5/5-12.md" },
+      { "5.13 Concurrent claim tests on a real database" = "part-2/stage-5/5-13.md" },
+      { "5.14 Transactional outbox: notifications are never lost ★" = "part-2/stage-5/5-14.md" },
+      { "5.15 Outbox relay and idempotent consumers" = "part-2/stage-5/5-15.md" },
+      { "5.16 Stuck runs: detection and single-process recovery" = "part-2/stage-5/5-16.md" },
+      { "5.17 Fault-injection tests: crash points and timeouts" = "part-2/stage-5/5-17.md" },
+      { "5.18 v5 wrap-up" = "part-2/stage-5/5-18.md" },
+    ] },
+    { "Stage 6 · Observability and Security" = [
+      "part-2/stage-6/index.md",
+      { "6.1 Structured logging and correlation IDs: middleware and `contextvars`" = "part-2/stage-6/6-01.md" },
+      { "6.2 OpenTelemetry 1: traces and spans, local Jaeger" = "part-2/stage-6/6-02.md" },
+      { "6.3 OpenTelemetry 2: auto-instrumenting FastAPI and httpx" = "part-2/stage-6/6-03.md" },
+      { "6.4 OpenTelemetry 3: spans for LLM and tool calls (GenAI semantic conventions) ★" = "part-2/stage-6/6-04.md" },
+      { "6.5 Metrics: latency, tokens, cost, tool success rate" = "part-2/stage-6/6-05.md" },
+      { "6.6 Audit events" = "part-2/stage-6/6-06.md" },
+      { "6.7 Authentication: API keys and JWT" = "part-2/stage-6/6-07.md" },
+      { "6.8 Authorization: restricting tools by user or role" = "part-2/stage-6/6-08.md" },
+      { "6.9 Layered defenses against prompt injection ★" = "part-2/stage-6/6-09.md" },
+      { "6.10 Output guardrails and PII redaction" = "part-2/stage-6/6-10.md" },
+      { "6.11 Rate limiting and quotas" = "part-2/stage-6/6-11.md" },
+      { "6.12 v6 wrap-up" = "part-2/stage-6/6-12.md" },
+    ] },
+  ] },
+  { "Part III · Platform and Architecture" = [
+    "part-3/index.md",
+    { "Stage 7 · Distributed Execution" = [
+      "part-3/stage-7/index.md",
+      { "7.1 Moving runs out of the request thread: the async run API" = "part-3/stage-7/7-01.md" },
+      { "7.2 Choosing a queue: database queue, Redis, RabbitMQ" = "part-3/stage-7/7-02.md" },
+      { "7.3 Claiming jobs from the database with `SKIP LOCKED` ★" = "part-3/stage-7/7-03.md" },
+      { "7.4 Worker process and reusing the composition root" = "part-3/stage-7/7-04.md" },
+      { "7.5 Delivery semantics and duplicate consumption" = "part-3/stage-7/7-05.md" },
+      { "7.6 Leases and heartbeats: taking over from crashed workers ★" = "part-3/stage-7/7-06.md" },
+      { "7.7 Pushing run events: subscribing over SSE" = "part-3/stage-7/7-07.md" },
+      { "7.8 Protobuf contract design and versioning" = "part-3/stage-7/7-08.md" },
+      { "7.9 Downstream refund service (gRPC server)" = "part-3/stage-7/7-09.md" },
+      { "7.10 gRPC client: channel lifecycle and deadlines (wrapping generated stubs in a Protocol) ★" = "part-3/stage-7/7-10.md" },
+      { "7.11 Downstream deduplication table and replay ★" = "part-3/stage-7/7-11.md" },
+      { "7.12 Downstream succeeded but the response timed out: end-to-end reconciliation ★" = "part-3/stage-7/7-12.md" },
+      { "7.13 Circuit breakers and bulkheads" = "part-3/stage-7/7-13.md" },
+      { "7.14 Robust cancellation of a running run" = "part-3/stage-7/7-14.md" },
+      { "7.15 Graceful shutdown: draining in-flight runs" = "part-3/stage-7/7-15.md" },
+      { "7.16 v7 wrap-up" = "part-3/stage-7/7-16.md" },
+    ] },
+    { "Stage 8 · Platform" = [
+      "part-3/stage-8/index.md",
+      { "8.1 Multi-agent patterns: supervisor and handoff" = "part-3/stage-8/8-01.md" },
+      { "8.2 Multi-agent implementation: triage agent plus refund specialist" = "part-3/stage-8/8-02.md" },
+      { "8.3 Tool governance: registry, versions, permissions" = "part-3/stage-8/8-03.md" },
+      { "8.4 MCP gateway: authentication, allow-lists, auditing ★" = "part-3/stage-8/8-04.md" },
+      { "8.5 Multi-tenancy: data isolation and quotas" = "part-3/stage-8/8-05.md" },
+      { "8.6 Model routing and fallback" = "part-3/stage-8/8-06.md" },
+      { "8.7 Caching: prompt caching and semantic caching" = "part-3/stage-8/8-07.md" },
+      { "8.8 Dockerfile, images and the uvicorn process model" = "part-3/stage-8/8-08.md" },
+      { "8.9 CI with GitHub Actions: tests, evals, images" = "part-3/stage-8/8-09.md" },
+      { "8.10 Health checks and readiness probes" = "part-3/stage-8/8-10.md" },
+      { "8.11 Kubernetes 1: Deployment, Service, ConfigMap, Secret" = "part-3/stage-8/8-11.md" },
+      { "8.12 Kubernetes 2: scaling workers horizontally, HPA" = "part-3/stage-8/8-12.md" },
+      { "8.13 Load testing: throughput, latency, cost" = "part-3/stage-8/8-13.md" },
+      { "8.14 v8 wrap-up" = "part-3/stage-8/8-14.md" },
+    ] },
+    { "Stage 9 · Framework Comparison and Wrap-up" = [
+      "part-3/stage-9/index.md",
+      { "9.1 LangGraph 1: rebuilding the Agent loop with LangGraph ★" = "part-3/stage-9/9-01.md" },
+      { "9.2 LangGraph 2: checkpoints and interrupts compared" = "part-3/stage-9/9-02.md" },
+      { "9.3 Temporal: durable execution compared with the execution ledger ★" = "part-3/stage-9/9-03.md" },
+      { "9.4 How to choose a framework" = "part-3/stage-9/9-04.md" },
+      { "9.5 Architecture overview and ADR review" = "part-3/stage-9/9-05.md" },
+      { "9.6 Resume \"can claim / cannot claim\" list ★" = "part-3/stage-9/9-06.md" },
+      { "9.7 Rehearsing the deep interview stories ★" = "part-3/stage-9/9-07.md" },
+      { "9.8 Demo script and v9 wrap-up" = "part-3/stage-9/9-08.md" },
+      { "9.9 Choosing your own Agent project" = "part-3/stage-9/9-09.md" },
+    ] },
+  ] },
+]
+# END GENERATED NAV
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.details = {}
+pymdownx.emoji.emoji_generator = "zensical.extensions.emoji.to_svg"
+pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
+pymdownx.highlight.anchor_linenums = true
+pymdownx.inlinehilite = {}
+pymdownx.superfences = {}

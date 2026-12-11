@@ -9,5 +9,10 @@ wheels/
 # Virtual environments
 .venv
 
-# Secrets
+# Secrets: .env and every variant, except the committed example
 .env
+.env.*
+!.env.example
+
+# Book build output
+site/
