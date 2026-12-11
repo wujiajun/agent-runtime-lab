@@ -46,10 +46,11 @@
 | Level | Claude provides | The learner writes | Used for |
 |---|---|---|---|
 | L1 follow-along | Full code with a line-by-line explanation | Types it and can explain every line | Python syntax or libraries seen for the first time |
-| **L2 fill-in** | Function signatures plus ready-made tests | The implementation, until the tests are green; then compares it with the reference | **Default** |
-| L3 independent | Requirements and acceptance criteria | Design, implementation and tests | The closing lesson of each stage |
+| **L2 fill-in** | Function signatures, most of the tests, and 1–3 test scenarios (input, what to assert, test signature) | The scenario tests first, red against the stubs; then the implementation, until all tests are green; then compares it with the reference | **Default** |
+| L3 independent | Requirements and acceptance criteria, plus a worked example (test helpers and one complete test) | Design, implementation and tests | The closing lesson of each stage |
 
-- In each lesson the learner writes about 20–40 lines. If a lesson needs more, it is split.
+- In each lesson the learner writes about 20–40 lines, tests included. If a lesson needs more, it is split.
+- Since lesson 0.27 (2026-12-11), L2 includes test writing: copying every test never trained test design, so the first L3 was too big a jump. In L2 the scenario tests are reviewed before the implementation: they must fail for the right reason and catch a deliberately planted bug.
 - In L2 the reference implementation is shown only after the learner's tests are green. This prevents copy-paste.
 
 ### 3.2 Fixed lesson format

@@ -1,8 +1,10 @@
-"""Ask Claude one question from the command line: a manual, real, paid call."""
+"""Ask Claude one question from the command line and print a structured answer."""
 
 import asyncio
 import sys
 from typing import Final
+
+import httpx2
 
 from agent_runtime_lab.adapters.claude import (
     ask_structured,
@@ -11,8 +13,8 @@ from agent_runtime_lab.adapters.claude import (
     retry_delay,
 )
 from agent_runtime_lab.application.answers import SupportAnswer
-from agent_runtime_lab.backoff import call_with_retries
-from agent_runtime_lab.config import load_settings
+from agent_runtime_lab.backoff import Sleep, call_with_retries
+from agent_runtime_lab.config import Settings, load_settings
 
 SYSTEM_PROMPT: Final = (
     "You are a customer-service agent for an online shop. "
@@ -25,10 +27,19 @@ ATTEMPTS: Final = 3  # our retry policy owns retries; the SDK makes one attempt 
 MAX_TOKENS: Final = 4096  # the worst case: 4,096 output tokens
 
 
-async def run(question: str) -> int:
-    settings = load_settings()
+async def run(
+    question: str,
+    settings: Settings,
+    *,
+    http_client: httpx2.AsyncClient | None = None,
+    sleep: Sleep = asyncio.sleep,
+) -> int:
+    """Answer ``question`` on stdout as JSON; return the process exit code."""
     async with make_claude_client(
-        settings.llm_api_key, timeout_seconds=TIMEOUT_SECONDS, max_retries=0
+        settings.llm_api_key,
+        timeout_seconds=TIMEOUT_SECONDS,
+        max_retries=0,
+        http_client=http_client,
     ) as client:
         try:
             answer = await call_with_retries(
@@ -42,6 +53,7 @@ async def run(question: str) -> int:
                 ),
                 attempts=ATTEMPTS,
                 retry_delay=retry_delay,
+                sleep=sleep,
             )
         except Exception as error:
             failure = classify(error)
@@ -49,14 +61,24 @@ async def run(question: str) -> int:
                 raise
             print(f"no answer ({failure}): {error}", file=sys.stderr)
             return 1
+
     print(answer.model_dump_json(indent=2))
     return 0
 
 
-def main() -> None:
-    question = " ".join(sys.argv[1:]) or "Where is my order?"
-    sys.exit(asyncio.run(run(question)))
+def main(argv: list[str] | None = None) -> int:
+    """Parse the arguments, load the settings and run; return the exit code."""
+    if argv is None:
+        argv = sys.argv[1:]
+    question = " ".join(argv)
+    if question.strip() == "":
+        print(
+            'usage: uv run python -m agent_runtime_lab.cli.ask "<question>"',
+            file=sys.stderr,
+        )
+        return 2
+    return asyncio.run(run(question, load_settings()))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

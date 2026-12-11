@@ -1,5 +1,6 @@
 """Fixtures shared by every test module in this directory."""
 
+import socket
 from collections.abc import AsyncGenerator, Iterator
 
 import pytest
@@ -28,3 +29,15 @@ async def heartbeat() -> AsyncGenerator[Heartbeat]:
     """A heartbeat that runs for the whole test, on the test's event loop."""
     async with heartbeat_running(TICK) as beat:
         yield beat
+
+
+@pytest.fixture(autouse=True)
+def no_network(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Fail any test that tries to open a real network connection."""
+
+    def refuse(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("tests must not use the network")
+
+    monkeypatch.setattr(socket.socket, "connect", refuse)
+    monkeypatch.setattr(socket.socket, "connect_ex", refuse)
+    monkeypatch.setattr(socket, "getaddrinfo", refuse)
