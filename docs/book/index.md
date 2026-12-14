@@ -12,22 +12,22 @@ hide:
 From Agent application development to Agent platform architecture. One chapter per lesson, written as each lesson is done; every stage ends in a complete version you can stop at.
 </div>
 <div class="rl-hero__stats">
-<div><strong>28</strong><span>of 170 lessons done</span></div>
-<div><strong>16%</strong><span>overall progress</span></div>
+<div><strong>29</strong><span>of 170 lessons done</span></div>
+<div><strong>17%</strong><span>overall progress</span></div>
 <div><strong>48</strong><span>★ key lessons</span></div>
 </div>
-<div class="rl-bar" role="progressbar" aria-valuenow="16" aria-valuemin="0" aria-valuemax="100"><span style="width: 16%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="100"><span style="width: 17%"></span></div>
 </div>
 
-!!! tip "You are here: 0.27 v0 wrap-up: command-line tool"
+!!! tip "You are here: 1.1 Scenario and domain modeling: orders, shipments, return policy"
 
-    Stage 0 Python and Engineering Foundations · target v0 · [Open this lesson](part-1/stage-0/0-27.md)
+    Stage 1 Your First Agent · target v1 · [Open this lesson](part-1/stage-1/1-01.md)
 
 ## Milestones
 
 <div class="rl-milestones">
-<a class="rl-milestone rl-milestone--current" href="part-1/stage-0/"><strong>v0</strong><span>Python and Engineering Foundations</span></a>
-<a class="rl-milestone rl-milestone--todo" href="part-1/stage-1/"><strong>v1</strong><span>Your First Agent</span></a>
+<a class="rl-milestone rl-milestone--done" href="part-1/stage-0/"><strong>v0</strong><span>Python and Engineering Foundations</span></a>
+<a class="rl-milestone rl-milestone--current" href="part-1/stage-1/"><strong>v1</strong><span>Your First Agent</span></a>
 <a class="rl-milestone rl-milestone--todo" href="part-1/stage-2/"><strong>v2</strong><span>RAG and Evals</span></a>
 <a class="rl-milestone rl-milestone--todo" href="part-1/stage-3/"><strong>v3</strong><span>MCP</span></a>
 <a class="rl-milestone rl-milestone--todo" href="part-2/stage-4/"><strong>v4</strong><span>Durable Runs and Human Approval</span></a>
@@ -41,7 +41,7 @@ From Agent application development to Agent platform architecture. One chapter p
 ## Part I · Application Development
 
 <div class="rl-grid">
-<a class="rl-card" href="part-1/stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="97" aria-valuemin="0" aria-valuemax="100"><span style="width: 97%"></span></div><span class="rl-card__meta">28 / 29 lessons · ★ 7</span></a>
+<a class="rl-card" href="part-1/stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width: 100%"></span></div><span class="rl-card__meta">29 / 29 lessons · ★ 7</span></a>
 <a class="rl-card" href="part-1/stage-1/"><span class="rl-card__eyebrow">Stage 1 → v1</span><span class="rl-card__title">Your First Agent</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 25 lessons · ★ 9</span></a>
 <a class="rl-card" href="part-1/stage-2/"><span class="rl-card__eyebrow">Stage 2 → v2</span><span class="rl-card__title">RAG and Evals</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 16 lessons · ★ 3</span></a>
 <a class="rl-card" href="part-1/stage-3/"><span class="rl-card__eyebrow">Stage 3 → v3</span><span class="rl-card__title">MCP</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 10 lessons · ★ 3</span></a>

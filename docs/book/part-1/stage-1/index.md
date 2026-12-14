@@ -15,7 +15,7 @@ Part I Application Development · stop version **v1** · 0 / 25 lessons done
 
 | Status | Lesson | Deliverable | Level |
 |:---:|---|---|:---:|
-| :lucide-circle: | [1.1 Scenario and domain modeling: orders, shipments, return policy ★](1-01.md) | Domain model tests | L2 |
+| :lucide-circle-dot: | [1.1 Scenario and domain modeling: orders, shipments, return policy ★](1-01.md) | Domain model tests | L2 |
 | :lucide-circle: | [1.2 Input validation vs domain invariants: which layer owns what](1-02.md) | Invariant tests | L2 |
 | :lucide-circle: | [1.3 External service port: `LogisticsGateway`](1-03.md) | Port plus fake | L2 |
 | :lucide-circle: | [1.4 httpx adapter: timeouts, retries, mapping external errors to application exceptions ★](1-04.md) | Adapter tests | L2 |

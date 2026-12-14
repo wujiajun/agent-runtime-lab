@@ -1,14 +1,29 @@
-"""Order operations that report broken business rules as domain errors."""
+"""Orders, and operations that report broken business rules as domain errors."""
 
 from collections.abc import Iterable, Mapping
+from dataclasses import dataclass
+from datetime import date
 
 from agent_runtime_lab.domain.errors import (
     InvalidOrderStatusError,
     OrderNotFoundError,
     RefundNotAllowedError,
 )
+from agent_runtime_lab.domain.money import Money
 from agent_runtime_lab.domain.order_status import OrderStatus, can_request_refund
 from agent_runtime_lab.domain.ports import OrderLookup
+
+
+@dataclass(frozen=True)
+class Order:
+    """A customer's order as the order service knows it."""
+
+    order_id: str
+    status: OrderStatus
+    total: Money
+    placed_on: date
+    delivered_on: date | None = None
+    tracking_number: str | None = None
 
 
 def parse_status(raw: str) -> OrderStatus:

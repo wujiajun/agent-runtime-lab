@@ -184,6 +184,22 @@ Columns:
 
 **v1 acceptance:** `POST /agent/chat` answers "where is my order?" by looking up the order and then the shipment. At least two LLM providers are supported. All tests use fakes or recorded calls and are green.
 
+**Preparing 1.25.** The wrap-up only combines pieces the learner has already written in an L2 lesson's own tests or code:
+
+| 1.25 asks the learner to write | First written by the learner in |
+|---|---|
+| Domain rules with boundary tests | 1.1, 1.2 |
+| A fake external service (orders, shipments) | 1.3 |
+| A scripted fake LLM that records requests | 1.6 |
+| One test suite run against two adapters | 1.16 |
+| Agent-loop tests: tool call, tool result, final answer | 1.11 |
+| A failing tool: returned to the model or aborting | 1.13 |
+| Budget and stop-condition tests | 1.12 |
+| A composition root with injected settings and fakes | 1.19 |
+| Lifespan: creating and closing long-lived clients | 1.20 |
+| Mapping errors to HTTP status codes | 1.21 |
+| API tests with TestClient and `dependency_overrides` | 1.22 |
+
 #### Stage 2 — RAG and Evals → v2
 
 | ID | Title | Deliverable | Level | ★ |
