@@ -4,7 +4,6 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from enum import StrEnum
 
-from agent_runtime_lab.domain.order_status import OrderStatus
 from agent_runtime_lab.domain.orders import Order
 
 
@@ -28,7 +27,7 @@ class ReturnPolicy:
 
     def check(self, order: Order, today: date) -> ReturnVerdict:
         """Decide whether ``order`` may be returned on ``today``."""
-        if order.status is not OrderStatus.DELIVERED or order.delivered_on is None:
+        if order.delivered_on is None:
             return ReturnVerdict.NOT_DELIVERED
         if today > self.last_day(order.delivered_on):
             return ReturnVerdict.WINDOW_CLOSED

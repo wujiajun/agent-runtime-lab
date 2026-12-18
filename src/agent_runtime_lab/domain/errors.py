@@ -39,3 +39,15 @@ class RefundNotAllowedError(DomainError):
         )
         self.order_id = order_id
         self.status = status
+
+
+class InconsistentOrderError(DomainError):
+    """An order whose fields contradict each other."""
+
+    order_id: str
+    problem: str
+
+    def __init__(self, order_id: str, problem: str) -> None:
+        super().__init__(f"Order {order_id} contradicts itself: {problem}")
+        self.order_id = order_id
+        self.problem = problem

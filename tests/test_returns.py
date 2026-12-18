@@ -57,11 +57,6 @@ def test_an_order_not_delivered_cannot_be_returned(status: OrderStatus) -> None:
     assert verdict is ReturnVerdict.NOT_DELIVERED
 
 
-def test_a_delivered_order_without_a_delivery_date_cannot_be_returned() -> None:
-    verdict = POLICY.check(order(delivered_on=None), today=DELIVERED_ON)
-    assert verdict is ReturnVerdict.NOT_DELIVERED
-
-
 @pytest.mark.parametrize(
     ("days_after_delivery", "expected"),
     [
@@ -81,18 +76,3 @@ def test_the_return_window_includes_its_last_day(
         )
         is expected
     )
-
-
-@pytest.mark.parametrize(
-    "status",
-    [
-        OrderStatus.PAID,
-        OrderStatus.SHIPPED,
-        OrderStatus.IN_TRANSIT,
-        OrderStatus.CANCELLED,
-    ],
-)
-def test_a_delivery_date_alone_does_not_allow_a_return(status: OrderStatus) -> None:
-    # Any status but DELIVERED, with a delivery date set: check(...) is NOT_DELIVERED.
-    verdict = POLICY.check(order(status), today=DELIVERED_ON)
-    assert verdict is ReturnVerdict.NOT_DELIVERED

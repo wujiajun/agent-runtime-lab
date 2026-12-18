@@ -12,16 +12,16 @@ hide:
 From Agent application development to Agent platform architecture. One chapter per lesson, written as each lesson is done; every stage ends in a complete version you can stop at.
 </div>
 <div class="rl-hero__stats">
-<div><strong>29</strong><span>of 170 lessons done</span></div>
-<div><strong>17%</strong><span>overall progress</span></div>
+<div><strong>30</strong><span>of 170 lessons done</span></div>
+<div><strong>18%</strong><span>overall progress</span></div>
 <div><strong>48</strong><span>★ key lessons</span></div>
 </div>
-<div class="rl-bar" role="progressbar" aria-valuenow="17" aria-valuemin="0" aria-valuemax="100"><span style="width: 17%"></span></div>
+<div class="rl-bar" role="progressbar" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"><span style="width: 18%"></span></div>
 </div>
 
-!!! tip "You are here: 1.1 Scenario and domain modeling: orders, shipments, return policy"
+!!! tip "You are here: 1.2 Input validation vs domain invariants: which layer owns what"
 
-    Stage 1 Your First Agent · target v1 · [Open this lesson](part-1/stage-1/1-01.md)
+    Stage 1 Your First Agent · target v1 · [Open this lesson](part-1/stage-1/1-02.md)
 
 ## Milestones
 
@@ -42,7 +42,7 @@ From Agent application development to Agent platform architecture. One chapter p
 
 <div class="rl-grid">
 <a class="rl-card" href="part-1/stage-0/"><span class="rl-card__eyebrow">Stage 0 → v0</span><span class="rl-card__title">Python and Engineering Foundations</span><div class="rl-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span style="width: 100%"></span></div><span class="rl-card__meta">29 / 29 lessons · ★ 7</span></a>
-<a class="rl-card" href="part-1/stage-1/"><span class="rl-card__eyebrow">Stage 1 → v1</span><span class="rl-card__title">Your First Agent</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 25 lessons · ★ 9</span></a>
+<a class="rl-card" href="part-1/stage-1/"><span class="rl-card__eyebrow">Stage 1 → v1</span><span class="rl-card__title">Your First Agent</span><div class="rl-bar" role="progressbar" aria-valuenow="4" aria-valuemin="0" aria-valuemax="100"><span style="width: 4%"></span></div><span class="rl-card__meta">1 / 25 lessons · ★ 9</span></a>
 <a class="rl-card" href="part-1/stage-2/"><span class="rl-card__eyebrow">Stage 2 → v2</span><span class="rl-card__title">RAG and Evals</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 16 lessons · ★ 3</span></a>
 <a class="rl-card" href="part-1/stage-3/"><span class="rl-card__eyebrow">Stage 3 → v3</span><span class="rl-card__title">MCP</span><div class="rl-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><span style="width: 0%"></span></div><span class="rl-card__meta">0 / 10 lessons · ★ 3</span></a>
 </div>

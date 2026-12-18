@@ -19,6 +19,7 @@ def test_package_declares_its_public_api() -> None:
     assert domain.__all__ == [
         "AsyncOrderLookup",
         "DomainError",
+        "InconsistentOrderError",
         "InvalidOrderStatusError",
         "Money",
         "Order",

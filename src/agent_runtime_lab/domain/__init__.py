@@ -2,6 +2,7 @@
 
 from agent_runtime_lab.domain.errors import (
     DomainError,
+    InconsistentOrderError,
     InvalidOrderStatusError,
     OrderNotFoundError,
     RefundNotAllowedError,
@@ -28,6 +29,7 @@ from agent_runtime_lab.domain.shipments import Shipment, ShipmentStatus
 __all__ = [
     "AsyncOrderLookup",
     "DomainError",
+    "InconsistentOrderError",
     "InvalidOrderStatusError",
     "Money",
     "Order",

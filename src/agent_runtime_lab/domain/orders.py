@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 
 from agent_runtime_lab.domain.errors import (
+    InconsistentOrderError,
     InvalidOrderStatusError,
     OrderNotFoundError,
     RefundNotAllowedError,
@@ -24,6 +25,21 @@ class Order:
     placed_on: date
     delivered_on: date | None = None
     tracking_number: str | None = None
+
+    def __post_init__(self) -> None:
+        """Reject an order whose status and dates contradict each other."""
+        if self.status is OrderStatus.DELIVERED and self.delivered_on is None:
+            raise InconsistentOrderError(
+                self.order_id, "status is delivered but there is no delivery date"
+            )
+        if self.status is not OrderStatus.DELIVERED and self.delivered_on is not None:
+            raise InconsistentOrderError(
+                self.order_id, f"status is {self.status} but there is a delivery date"
+            )
+        if self.delivered_on is not None and self.delivered_on < self.placed_on:
+            raise InconsistentOrderError(
+                self.order_id, "delivered before it was placed"
+            )
 
 
 def parse_status(raw: str) -> OrderStatus:
